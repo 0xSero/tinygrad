@@ -1,265 +1,111 @@
-# Generated from Mesa Xe2 genxml for the small command subset used by Intel Arc B70.
-# Format per command: (dword_count, [(field_name, lo_bit, hi_bit, group_index, type_name, default, mbo), ...]).
-DEFS = {
-  "MI_BATCH_BUFFER_END": (
-    1,
-    [
-      ("EndContext", 0, 0, None, "bool", None, False),
-      ("MICommandOpcode", 23, 28, None, "uint", "10", False),
-      ("CommandType", 29, 31, None, "uint", "0", False),
-    ],
-  ),
-  "COMPUTE_WALKER": (
-    40,
-    [
-      ("DWordLength", 0, 7, None, "uint", "38", False),
-      ("PredicateEnable", 8, 8, None, "bool", None, False),
-      ("WorkloadPartitionEnable", 9, 9, None, "bool", None, False),
-      ("IndirectParameterEnable", 10, 10, None, "bool", None, False),
-      ("SystolicModeEnable", 14, 14, None, "bool", None, False),
-      ("CFESubOpcodeVariant", 15, 17, None, "uint", "0", False),
-      ("CFESubOpcode", 18, 23, None, "uint", "2", False),
-      ("ComputeCommandOpcode", 24, 26, None, "uint", "2", False),
-      ("Pipeline", 27, 28, None, "uint", "2", False),
-      ("CommandType", 29, 31, None, "uint", "3", False),
-      ("body", 32, 1280, None, "COMPUTE_WALKER_BODY", None, False),
-    ],
-  ),
-  "COMPUTE_WALKER_BODY": (
-    39,
-    [
-      ("IndirectDataLength", 32, 48, None, "uint", None, False),
-      ("L3prefetchdisable", 49, 49, None, "bool", None, False),
-      ("PartitionDispatchParameter", 50, 61, None, "uint", None, False),
-      ("PartitionType", 62, 63, None, "uint", None, False),
-      ("IndirectDataStartAddress", 70, 95, None, "offset", None, False),
-      ("ComputeDispatchAllwalkerEnable", 96, 96, None, "uint", None, False),
-      ("DispatchWalkOrder", 101, 102, None, "uint", None, False),
-      ("MessageSIMD", 113, 114, None, "uint", None, False),
-      ("TileLayout", 115, 117, None, "uint", None, False),
-      ("WalkOrder", 118, 120, None, "uint", None, False),
-      ("EmitInlineParameter", 121, 121, None, "bool", None, False),
-      ("EmitLocal", 122, 124, None, "uint", None, False),
-      ("GenerateLocalID", 125, 125, None, "bool", None, False),
-      ("SIMDSize", 126, 127, None, "uint", None, False),
-      ("ExecutionMask", 128, 159, None, "uint", None, False),
-      ("LocalXMaximum", 160, 169, None, "uint", None, False),
-      ("LocalYMaximum", 170, 179, None, "uint", None, False),
-      ("LocalZMaximum", 180, 189, None, "uint", None, False),
-      ("ThreadGroupIDXDimension", 192, 223, None, "uint", None, False),
-      ("ThreadGroupIDYDimension", 224, 255, None, "uint", None, False),
-      ("ThreadGroupIDZDimension", 256, 287, None, "uint", None, False),
-      ("ThreadGroupIDStartingX", 288, 319, None, "uint", None, False),
-      ("ThreadGroupIDStartingY", 320, 351, None, "uint", None, False),
-      ("ThreadGroupIDStartingZ", 352, 383, None, "uint", None, False),
-      ("PartitionID", 384, 415, None, "uint", None, False),
-      ("PartitionSize", 416, 447, None, "uint", None, False),
-      ("PreemptX", 448, 479, None, "uint", None, False),
-      ("PreemptY", 480, 511, None, "uint", None, False),
-      ("PreemptZ", 512, 543, None, "uint", None, False),
-      ("WalkerID", 544, 547, None, "uint", None, False),
-      ("OverdispatchTGcount", 552, 567, None, "uint", None, False),
-      ("InterfaceDescriptor", 576, 831, None, "INTERFACE_DESCRIPTOR_DATA", None, False),
-      ("PostSync", 832, 991, None, "POSTSYNC_DATA", None, False),
-      ("InlineData", 992, 1023, 0, "uint", None, False),
-      ("InlineData", 1024, 1055, 1, "uint", None, False),
-      ("InlineData", 1056, 1087, 2, "uint", None, False),
-      ("InlineData", 1088, 1119, 3, "uint", None, False),
-      ("InlineData", 1120, 1151, 4, "uint", None, False),
-      ("InlineData", 1152, 1183, 5, "uint", None, False),
-      ("InlineData", 1184, 1215, 6, "uint", None, False),
-      ("InlineData", 1216, 1247, 7, "uint", None, False),
-    ],
-  ),
-  "POSTSYNC_DATA": (
-    5,
-    [
-      ("Operation", 0, 1, None, "uint", "0", False),
-      ("HDCPipelineFlush", 2, 2, None, "bool", None, False),
-      ("MOCS", 4, 10, None, "uint", None, False),
-      ("SystemMemoryFenceRequest", 11, 11, None, "bool", None, False),
-      ("DataportSubsliceCacheFlush", 12, 12, None, "bool", None, False),
-      ("DestinationAddress", 32, 95, None, "address", None, False),
-      ("ImmediateData", 96, 159, None, "uint", None, False),
-    ],
-  ),
-  "INTERFACE_DESCRIPTOR_DATA": (
-    8,
-    [
-      ("KernelStartPointer", 6, 31, None, "offset", None, False),
-      ("SoftwareExceptionEnable", 71, 71, None, "bool", None, False),
-      ("IllegalOpcodeExceptionEnable", 77, 77, None, "bool", None, False),
-      ("FloatingPointMode", 80, 80, None, "uint", None, False),
-      ("SingleProgramFlow", 82, 82, None, "bool", None, False),
-      ("DenormMode", 83, 83, None, "uint", None, False),
-      ("ThreadPreemption", 84, 84, None, "bool", None, False),
-      ("SamplerCount", 98, 100, None, "uint", None, False),
-      ("SamplerStatePointer", 101, 127, None, "offset", None, False),
-      ("BindingTableEntryCount", 128, 132, None, "uint", None, False),
-      ("BindingTablePointer", 133, 148, None, "offset", None, False),
-      ("NumberofThreadsinGPGPUThreadGroup", 160, 169, None, "uint", None, False),
-      ("Threadgroupforwardprogressguarantee", 173, 173, None, "bool", None, False),
-      ("SharedLocalMemorySize", 176, 180, None, "uint", None, False),
-      ("RoundingMode", 182, 183, None, "uint", None, False),
-      ("ThreadGroupDispatchSize", 186, 187, None, "uint", None, False),
-      ("NumberOfBarriers", 188, 190, None, "uint", None, False),
-      ("BTDMode", 191, 191, None, "uint", None, False),
-      ("PreferredSLMAllocationSize", 224, 227, None, "PREF_SLM_ALLOCATION_SIZE", None, False),
-    ],
-  ),
-  "CFE_STATE": (
-    6,
-    [
-      ("DWordLength", 0, 7, None, "uint", "4", False),
-      ("CFESubOpcodeVariant", 16, 17, None, "uint", "0", False),
-      ("CFESubOpcode", 18, 23, None, "uint", "0", False),
-      ("ComputeCommandOpcode", 24, 26, None, "uint", "2", False),
-      ("Pipeline", 27, 28, None, "uint", "2", False),
-      ("CommandType", 29, 31, None, "uint", "3", False),
-      ("ScratchSpaceBuffer", 42, 63, None, "uint", None, False),
-      ("StackIDControl", 96, 97, None, "uint", None, False),
-      ("ComputeDispatchAllwalkerEnable", 108, 108, None, "bool", None, False),
-      ("SingleSliceDispatchCCSMode", 109, 109, None, "bool", None, False),
-      ("OverDispatchControl", 110, 111, None, "uint", None, False),
-      ("MaximumNumberofThreads", 112, 127, None, "uint", None, False),
-    ],
-  ),
-  "STATE_BASE_ADDRESS": (
-    22,
-    [
-      ("DWordLength", 0, 7, None, "uint", "20", False),
-      ("3DCommandSubOpcode", 16, 23, None, "uint", "1", False),
-      ("3DCommandOpcode", 24, 26, None, "uint", "1", False),
-      ("CommandSubType", 27, 28, None, "uint", "0", False),
-      ("CommandType", 29, 31, None, "uint", "3", False),
-      ("GeneralStateBaseAddressModifyEnable", 32, 32, None, "bool", None, False),
-      ("GeneralStateMOCS", 36, 42, None, "uint", None, False),
-      ("GeneralStateBaseAddress", 44, 95, None, "address", None, False),
-      ("StatelessDataPortAccessMOCS", 112, 118, None, "uint", None, False),
-      ("L1CacheControl", 119, 121, None, "uint", None, False),
-      ("SurfaceStateBaseAddressModifyEnable", 128, 128, None, "bool", None, False),
-      ("SurfaceStateMOCS", 132, 138, None, "uint", None, False),
-      ("SurfaceStateBaseAddress", 140, 191, None, "address", None, False),
-      ("DynamicStateBaseAddressModifyEnable", 192, 192, None, "bool", None, False),
-      ("DynamicStateMOCS", 196, 202, None, "uint", None, False),
-      ("DynamicStateBaseAddress", 204, 255, None, "address", None, False),
-      ("IndirectObjectBaseAddressModifyEnable", 256, 256, None, "bool", None, False),
-      ("IndirectObjectMOCS", 260, 266, None, "uint", None, False),
-      ("IndirectObjectBaseAddress", 268, 319, None, "address", None, False),
-      ("InstructionBaseAddressModifyEnable", 320, 320, None, "bool", None, False),
-      ("InstructionMOCS", 324, 330, None, "uint", None, False),
-      ("InstructionBaseAddress", 332, 383, None, "address", None, False),
-      ("GeneralStateBufferSizeModifyEnable", 384, 384, None, "bool", None, False),
-      ("GeneralStateBufferSize", 396, 415, None, "uint", None, False),
-      ("DynamicStateBufferSizeModifyEnable", 416, 416, None, "bool", None, False),
-      ("DynamicStateBufferSize", 428, 447, None, "uint", None, False),
-      ("IndirectObjectBufferSizeModifyEnable", 448, 448, None, "bool", None, False),
-      ("IndirectObjectBufferSize", 460, 479, None, "uint", None, False),
-      ("InstructionBuffersizeModifyEnable", 480, 480, None, "bool", None, False),
-      ("InstructionBufferSize", 492, 511, None, "uint", None, False),
-      ("BindlessSurfaceStateBaseAddressModifyEnable", 512, 512, None, "bool", None, False),
-      ("BindlessSurfaceStateMOCS", 516, 522, None, "uint", None, False),
-      ("BindlessSurfaceStateBaseAddress", 524, 575, None, "address", None, False),
-      ("BindlessSurfaceStateSize", 576, 607, None, "uint", None, False),
-      ("BindlessSamplerStateBaseAddressModifyEnable", 608, 608, None, "bool", None, False),
-      ("BindlessSamplerStateMOCS", 612, 618, None, "uint", None, False),
-      ("BindlessSamplerStateBaseAddress", 620, 671, None, "address", None, False),
-      ("BindlessSamplerStateBufferSize", 684, 703, None, "uint", None, False),
-    ],
-  ),
-  "PIPE_CONTROL": (
-    6,
-    [
-      ("DWordLength", 0, 7, None, "uint", "4", False),
-      ("HDCPipelineFlushEnable", 9, 9, None, "bool", None, False),
-      ("L3ReadOnlyCacheInvalidationEnable", 10, 10, None, "bool", None, False),
-      ("UntypedDataPortCacheFlushEnable", 11, 11, None, "bool", None, False),
-      ("CCSFlushEnable", 13, 13, None, "bool", None, False),
-      ("3DCommandSubOpcode", 16, 23, None, "uint", "0", False),
-      ("3DCommandOpcode", 24, 26, None, "uint", "2", False),
-      ("CommandSubType", 27, 28, None, "uint", "3", False),
-      ("CommandType", 29, 31, None, "uint", "3", False),
-      ("DepthCacheFlushEnable", 32, 32, None, "bool", None, False),
-      ("StallAtPixelScoreboard", 33, 33, None, "bool", None, False),
-      ("StateCacheInvalidationEnable", 34, 34, None, "bool", None, False),
-      ("ConstantCacheInvalidationEnable", 35, 35, None, "bool", None, False),
-      ("VFCacheInvalidationEnable", 36, 36, None, "bool", None, False),
-      ("ForceDeviceCoherency", 37, 37, None, "bool", None, False),
-      ("PipeControlFlushEnable", 39, 39, None, "bool", None, False),
-      ("NotifyEnable", 40, 40, None, "bool", None, False),
-      ("IndirectStatePointersDisable", 41, 41, None, "bool", None, False),
-      ("TextureCacheInvalidationEnable", 42, 42, None, "bool", None, False),
-      ("InstructionCacheInvalidateEnable", 43, 43, None, "bool", None, False),
-      ("RenderTargetCacheFlushEnable", 44, 44, None, "bool", None, False),
-      ("DepthStallEnable", 45, 45, None, "bool", None, False),
-      ("PostSyncOperation", 46, 47, None, "uint", None, False),
-      ("PSSStallSyncEnable", 49, 49, None, "bool", None, False),
-      ("TLBInvalidate", 50, 50, None, "bool", None, False),
-      ("DepthStallSyncEnable", 51, 51, None, "bool", None, False),
-      ("CommandStreamerStallEnable", 52, 52, None, "bool", None, False),
-      ("StoreDataIndex", 53, 53, None, "uint", None, False),
-      ("ProtectedMemoryEnable", 54, 54, None, "bool", None, False),
-      ("LRIPostSyncOperation", 55, 55, None, "uint", None, False),
-      ("DestinationAddressType", 56, 56, None, "uint", None, False),
-      ("FlushLLC", 58, 58, None, "bool", None, False),
-      ("ProtectedMemoryDisable", 59, 59, None, "bool", None, False),
-      ("CommandCacheInvalidateEnable", 61, 61, None, "bool", None, False),
-      ("Address", 66, 111, None, "address", None, False),
-      ("ImmediateData", 128, 191, None, "uint", None, False),
-    ],
-  ),
+# Subset of Mesa Xe2 genxml for Intel Arc B70 compute batches.
+# Field tuple: (name, lo, hi[, type="uint"[, default=None[, group_index=None]]]).
+from typing import Any
+
+FieldDef = tuple[str, int, int] | tuple[str, int, int, str] | tuple[str, int, int, str, str | None] | tuple[str, int, int, str, str | None, int]
+DEFS: dict[str, tuple[int, list[FieldDef]]] = {
+  "MI_BATCH_BUFFER_END": (1, [("EndContext", 0, 0, "bool"), ("MICommandOpcode", 23, 28, "uint", "10"), ("CommandType", 29, 31, "uint", "0")]),
+  "COMPUTE_WALKER": (40, [
+    ("DWordLength", 0, 7, "uint", "38"), ("PredicateEnable", 8, 8, "bool"), ("WorkloadPartitionEnable", 9, 9, "bool"),
+    ("IndirectParameterEnable", 10, 10, "bool"), ("SystolicModeEnable", 14, 14, "bool"), ("CFESubOpcodeVariant", 15, 17, "uint", "0"),
+    ("CFESubOpcode", 18, 23, "uint", "2"), ("ComputeCommandOpcode", 24, 26, "uint", "2"), ("Pipeline", 27, 28, "uint", "2"),
+    ("CommandType", 29, 31, "uint", "3"), ("body", 32, 1280, "COMPUTE_WALKER_BODY")]),
+  "COMPUTE_WALKER_BODY": (39, [
+    ("IndirectDataLength", 32, 48), ("L3prefetchdisable", 49, 49, "bool"), ("PartitionDispatchParameter", 50, 61), ("PartitionType", 62, 63),
+    ("IndirectDataStartAddress", 70, 95, "offset"), ("ComputeDispatchAllwalkerEnable", 96, 96), ("DispatchWalkOrder", 101, 102),
+    ("MessageSIMD", 113, 114), ("TileLayout", 115, 117), ("WalkOrder", 118, 120), ("EmitInlineParameter", 121, 121, "bool"),
+    ("EmitLocal", 122, 124), ("GenerateLocalID", 125, 125, "bool"), ("SIMDSize", 126, 127), ("ExecutionMask", 128, 159),
+    ("LocalXMaximum", 160, 169), ("LocalYMaximum", 170, 179), ("LocalZMaximum", 180, 189), ("ThreadGroupIDXDimension", 192, 223),
+    ("ThreadGroupIDYDimension", 224, 255), ("ThreadGroupIDZDimension", 256, 287), ("ThreadGroupIDStartingX", 288, 319),
+    ("ThreadGroupIDStartingY", 320, 351), ("ThreadGroupIDStartingZ", 352, 383), ("PartitionID", 384, 415), ("PartitionSize", 416, 447),
+    ("PreemptX", 448, 479), ("PreemptY", 480, 511), ("PreemptZ", 512, 543), ("WalkerID", 544, 547), ("OverdispatchTGcount", 552, 567),
+    ("InterfaceDescriptor", 576, 831, "INTERFACE_DESCRIPTOR_DATA"), ("PostSync", 832, 991, "POSTSYNC_DATA"),
+    *[("InlineData", 992 + 32 * i, 1023 + 32 * i, "uint", None, i) for i in range(8)]]),
+  "POSTSYNC_DATA": (5, [
+    ("Operation", 0, 1, "uint", "0"), ("HDCPipelineFlush", 2, 2, "bool"), ("MOCS", 4, 10), ("SystemMemoryFenceRequest", 11, 11, "bool"),
+    ("DataportSubsliceCacheFlush", 12, 12, "bool"), ("DestinationAddress", 32, 95, "address"), ("ImmediateData", 96, 159)]),
+  "INTERFACE_DESCRIPTOR_DATA": (8, [
+    ("KernelStartPointer", 6, 31, "offset"), ("SoftwareExceptionEnable", 71, 71, "bool"), ("IllegalOpcodeExceptionEnable", 77, 77, "bool"),
+    ("FloatingPointMode", 80, 80), ("SingleProgramFlow", 82, 82, "bool"), ("DenormMode", 83, 83), ("ThreadPreemption", 84, 84, "bool"),
+    ("SamplerCount", 98, 100), ("SamplerStatePointer", 101, 127, "offset"), ("BindingTableEntryCount", 128, 132),
+    ("BindingTablePointer", 133, 148, "offset"), ("NumberofThreadsinGPGPUThreadGroup", 160, 169),
+    ("Threadgroupforwardprogressguarantee", 173, 173, "bool"), ("SharedLocalMemorySize", 176, 180), ("RoundingMode", 182, 183),
+    ("ThreadGroupDispatchSize", 186, 187), ("NumberOfBarriers", 188, 190), ("BTDMode", 191, 191), ("PreferredSLMAllocationSize", 224, 227)]),
+  "CFE_STATE": (6, [
+    ("DWordLength", 0, 7, "uint", "4"), ("CFESubOpcodeVariant", 16, 17, "uint", "0"), ("CFESubOpcode", 18, 23, "uint", "0"),
+    ("ComputeCommandOpcode", 24, 26, "uint", "2"), ("Pipeline", 27, 28, "uint", "2"), ("CommandType", 29, 31, "uint", "3"),
+    ("ScratchSpaceBuffer", 42, 63), ("StackIDControl", 96, 97), ("ComputeDispatchAllwalkerEnable", 108, 108, "bool"),
+    ("SingleSliceDispatchCCSMode", 109, 109, "bool"), ("OverDispatchControl", 110, 111), ("MaximumNumberofThreads", 112, 127)]),
+  "STATE_BASE_ADDRESS": (22, [
+    ("DWordLength", 0, 7, "uint", "20"), ("3DCommandSubOpcode", 16, 23, "uint", "1"), ("3DCommandOpcode", 24, 26, "uint", "1"),
+    ("CommandSubType", 27, 28, "uint", "0"), ("CommandType", 29, 31, "uint", "3"), ("GeneralStateBaseAddressModifyEnable", 32, 32, "bool"),
+    ("GeneralStateMOCS", 36, 42), ("GeneralStateBaseAddress", 44, 95, "address"), ("StatelessDataPortAccessMOCS", 112, 118),
+    ("L1CacheControl", 119, 121), ("SurfaceStateBaseAddressModifyEnable", 128, 128, "bool"), ("SurfaceStateMOCS", 132, 138),
+    ("SurfaceStateBaseAddress", 140, 191, "address"), ("DynamicStateBaseAddressModifyEnable", 192, 192, "bool"), ("DynamicStateMOCS", 196, 202),
+    ("DynamicStateBaseAddress", 204, 255, "address"), ("IndirectObjectBaseAddressModifyEnable", 256, 256, "bool"), ("IndirectObjectMOCS", 260, 266),
+    ("IndirectObjectBaseAddress", 268, 319, "address"), ("InstructionBaseAddressModifyEnable", 320, 320, "bool"), ("InstructionMOCS", 324, 330),
+    ("InstructionBaseAddress", 332, 383, "address"), ("GeneralStateBufferSizeModifyEnable", 384, 384, "bool"), ("GeneralStateBufferSize", 396, 415),
+    ("DynamicStateBufferSizeModifyEnable", 416, 416, "bool"), ("DynamicStateBufferSize", 428, 447),
+    ("IndirectObjectBufferSizeModifyEnable", 448, 448, "bool"), ("IndirectObjectBufferSize", 460, 479),
+    ("InstructionBuffersizeModifyEnable", 480, 480, "bool"), ("InstructionBufferSize", 492, 511),
+    ("BindlessSurfaceStateBaseAddressModifyEnable", 512, 512, "bool"), ("BindlessSurfaceStateMOCS", 516, 522),
+    ("BindlessSurfaceStateBaseAddress", 524, 575, "address"), ("BindlessSurfaceStateSize", 576, 607),
+    ("BindlessSamplerStateBaseAddressModifyEnable", 608, 608, "bool"), ("BindlessSamplerStateMOCS", 612, 618),
+    ("BindlessSamplerStateBaseAddress", 620, 671, "address"), ("BindlessSamplerStateBufferSize", 684, 703)]),
+  "PIPE_CONTROL": (6, [
+    ("DWordLength", 0, 7, "uint", "4"), ("HDCPipelineFlushEnable", 9, 9, "bool"), ("L3ReadOnlyCacheInvalidationEnable", 10, 10, "bool"),
+    ("UntypedDataPortCacheFlushEnable", 11, 11, "bool"), ("CCSFlushEnable", 13, 13, "bool"), ("3DCommandSubOpcode", 16, 23, "uint", "0"),
+    ("3DCommandOpcode", 24, 26, "uint", "2"), ("CommandSubType", 27, 28, "uint", "3"), ("CommandType", 29, 31, "uint", "3"),
+    ("DepthCacheFlushEnable", 32, 32, "bool"), ("StallAtPixelScoreboard", 33, 33, "bool"), ("StateCacheInvalidationEnable", 34, 34, "bool"),
+    ("ConstantCacheInvalidationEnable", 35, 35, "bool"), ("VFCacheInvalidationEnable", 36, 36, "bool"), ("ForceDeviceCoherency", 37, 37, "bool"),
+    ("PipeControlFlushEnable", 39, 39, "bool"), ("NotifyEnable", 40, 40, "bool"), ("IndirectStatePointersDisable", 41, 41, "bool"),
+    ("TextureCacheInvalidationEnable", 42, 42, "bool"), ("InstructionCacheInvalidateEnable", 43, 43, "bool"),
+    ("RenderTargetCacheFlushEnable", 44, 44, "bool"), ("DepthStallEnable", 45, 45, "bool"), ("PostSyncOperation", 46, 47),
+    ("PSSStallSyncEnable", 49, 49, "bool"), ("TLBInvalidate", 50, 50, "bool"), ("DepthStallSyncEnable", 51, 51, "bool"),
+    ("CommandStreamerStallEnable", 52, 52, "bool"), ("StoreDataIndex", 53, 53), ("ProtectedMemoryEnable", 54, 54, "bool"),
+    ("LRIPostSyncOperation", 55, 55), ("DestinationAddressType", 56, 56), ("FlushLLC", 58, 58, "bool"),
+    ("ProtectedMemoryDisable", 59, 59, "bool"), ("CommandCacheInvalidateEnable", 61, 61, "bool"),
+    ("Address", 66, 111, "address"), ("ImmediateData", 128, 191)]),
 }
 
 
-def _fields(name):
-  for k, lo, hi, gi, t, default, mbo in DEFS[name][1]:
-    yield k, lo, hi, gi, t, default, mbo
+def _put(dw:list[int], lo:int, hi:int, v:int, signed:bool=False) -> None:
+  w = hi - lo + 1
+  if signed:
+    if not (-(1 << (w - 1)) <= v < (1 << (w - 1))): raise ValueError(f"signed value {v:#x} does not fit bits {hi}:{lo}")
+    v &= (1 << w) - 1
+  elif v < 0 or v >> w: raise ValueError(f"value {v:#x} does not fit bits {hi}:{lo}")
+  for b in range(lo // 32, hi // 32 + 1): dw[b] |= ((v << lo) >> (32 * b)) & 0xFFFFFFFF
 
 
-def _put(dw, lo, hi, v):
-  if v < 0:
-    v &= (1 << (hi - lo + 1)) - 1
-  if v >> (hi - lo + 1):
-    raise ValueError(f"value {v:#x} does not fit bits {hi}:{lo}")
-  for b in range(lo // 32, hi // 32 + 1):
-    dw[b] |= ((v << lo) >> (32 * b)) & 0xFFFFFFFF
-
-
-def _pack_into(dw, name, base, values):
-  used = set()
-  for k, lo, hi, gi, t, default, mbo in _fields(name):
-    lo += base
-    hi += base
+def _pack_into(dw:list[int], name:str, base:int, values:dict[str, Any]) -> None:
+  used: set[str] = set()
+  for f in DEFS[name][1]:
+    k, lo, hi = f[0], f[1] + base, f[2] + base
+    t = f[3] if len(f) >= 4 else "uint"
+    default = f[4] if len(f) >= 5 else None
+    gi = f[5] if len(f) == 6 else None
+    v: Any
     if gi is not None:
-      if k not in values:
-        continue
+      if k not in values: continue
       v = values[k][gi] if gi < len(values[k]) else 0
-    elif k in values:
-      v = values[k]
-    elif mbo:
-      v = 1
-    elif default is not None:
-      v = int(default, 0)
-    else:
-      continue
+    elif k in values: v = values[k]
+    elif default is not None: v = int(default, 0)
+    else: continue
     used.add(k)
     if t in DEFS:
       _pack_into(dw, t, lo, v)
       continue
     if t in ("offset", "address"):
       sh = lo % 32
-      if v & ((1 << sh) - 1):
-        raise ValueError(f"{name}.{k}: {v:#x} not {1 << sh}-byte aligned")
+      if v & ((1 << sh) - 1): raise ValueError(f"{name}.{k}: {v:#x} not {1 << sh}-byte aligned")
       v >>= sh
-    elif t not in ("uint", "int", "bool", "mbo", "mbz"):
-      raise TypeError(f"{name}.{k}: unsupported type {t}")
-    _put(dw, lo, hi, int(v))
-  extra = set(values) - used
-  if extra:
-    raise KeyError(f"{name}: unknown fields {sorted(extra)}")
+    elif t not in ("uint", "int", "bool", "mbo", "mbz"): raise TypeError(f"{name}.{k}: unsupported type {t}")
+    _put(dw, lo, hi, int(v), signed=(t == "int"))
+  if (extra := set(values) - used): raise KeyError(f"{name}: unknown fields {sorted(extra)}")
 
 
-def pack(name, **values):
+def pack(name:str, **values:Any) -> list[int]:
   dw = [0] * DEFS[name][0]
   _pack_into(dw, name, 0, values)
   return dw
